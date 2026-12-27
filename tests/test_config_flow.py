@@ -7,15 +7,15 @@ from homeassistant.config_entries import SOURCE_RECONFIGURE, SOURCE_USER
 from homeassistant.data_entry_flow import FlowResultType, section
 import pytest
 
-import custom_components.smart_ventilation as integration
-from custom_components.smart_ventilation.config_flow import (
+import custom_components.ventilation_control as integration
+from custom_components.ventilation_control.config_flow import (
     DEFAULT_SETTINGS,
     ROOM_SCHEMA,
     SETTINGS,
     SETTINGS_SCHEMA,
     SYSTEM_SCHEMA,
 )
-from custom_components.smart_ventilation.const import DOMAIN
+from custom_components.ventilation_control.const import DOMAIN
 
 from .conftest import BATH_CONFIG, FAN, WEATHER
 
@@ -60,7 +60,7 @@ async def test_create_system(hass, calls) -> None:
     flow = await submit(flows, flow, system_input(weather=WEATHER))
     assert flow["type"] is FlowResultType.CREATE_ENTRY
     assert flow["data"] == {"fan": FAN, "weather": WEATHER}
-    assert flow["title"] == "Smart Ventilation"
+    assert flow["title"] == "Ventilation Control"
     await hass.async_block_till_done()
     assert calls == []  # Without rooms there is nothing to base a speed on.
 

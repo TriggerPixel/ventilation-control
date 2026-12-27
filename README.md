@@ -1,4 +1,4 @@
-# Smart Ventilation – Demand Control
+# Ventilation Control
 
 **Make your mechanical ventilation smart by reading every room.**
 
@@ -18,9 +18,19 @@ You probably already have better information in Home Assistant. This integration
 
 Requires Home Assistant 2026.9 or newer.
 
-**Marketplace** (Home Assistant 2026.11 and newer): go to **Settings → Marketplace → Add from link**, enter `https://github.com/TriggerPixel/smart-ventilation`, and install it.
+**Marketplace** (Home Assistant 2026.11 and newer): go to **Settings → Marketplace → Add from link**, enter `https://github.com/TriggerPixel/ventilation-control`, and install it.
 
-**Manually**, also on older versions: copy `custom_components/smart_ventilation` to the `custom_components` folder in your configuration folder and restart Home Assistant.
+**Manually**, also on older versions: copy `custom_components/ventilation_control` to the `custom_components` folder in your configuration folder and restart Home Assistant.
+
+### Upgrading from Smart Ventilation
+
+This integration used to be called Smart Ventilation (`smart_ventilation`). Home Assistant cannot move a setup to a new name, so you have to set it up again:
+
+1. Write down your fan, rooms and settings.
+2. Under **Settings → Devices & services**, delete the Smart Ventilation integration.
+3. Uninstall it from the Marketplace, or remove the `custom_components/smart_ventilation` folder.
+4. Install Ventilation Control as described above and restart Home Assistant.
+5. Follow the setup guide below, and update the entity IDs in your dashboards and automations.
 
 ## Setup guide
 
@@ -36,7 +46,7 @@ If another automation already controls the unit, turn it off first.
 
 ### 1. Add the ventilation system
 
-Go to **Settings → Devices & services → Add integration** and choose **Smart Ventilation – Demand Control**. Select the fan and the source of the outside air. Under **Outside air**, sensors are optional and replace the values of the weather entity.
+Go to **Settings → Devices & services → Add integration** and choose **Ventilation Control**. Select the fan and the source of the outside air. Under **Outside air**, sensors are optional and replace the values of the weather entity.
 
 <img src="docs/images/setup.png" alt="Form for the fan and outside air" width="480">
 
@@ -62,7 +72,7 @@ A shower needs more air, faster. For the bathroom, turn off **Cool with outside 
 
 ### 4. Set the night limit
 
-On the integration page, select **Configure** (the gear) next to **Smart Ventilation** to open the shared settings. Under **Speed and night**, set **Maximum speed at night**, for example to 40%. It is off (100%) by default and applies from 22:00 to 08:00, which you can also change.
+On the integration page, select **Configure** (the gear) next to **Ventilation Control** to open the shared settings. Under **Speed and night**, set **Maximum speed at night**, for example to 40%. It is off (100%) by default and applies from 22:00 to 08:00, which you can also change.
 
 <img src="docs/images/settings.png" alt="The shared settings, grouped into sections" width="480">
 
@@ -121,9 +131,6 @@ Select **Configure** on the integration page to change the settings that all roo
 
 A room can have its own temperature response, ranges and maximum demands. Temperatures are entered in °C.
 
-> [!IMPORTANT]
-> In earlier versions these settings were `number` and `time` entities. Updating keeps your values but removes those entities, so remove them from your dashboards and automations.
-
 ## Good to know
 
 - If you change the fan yourself, your speed holds until the demand changes. Turn off **Automatic control** to keep it.
@@ -139,4 +146,4 @@ pytest
 ruff check . && ruff format --check .
 ```
 
-The formulas are in [`control.py`](custom_components/smart_ventilation/control.py), which does not depend on Home Assistant.
+The formulas are in [`control.py`](custom_components/ventilation_control/control.py), which does not depend on Home Assistant.

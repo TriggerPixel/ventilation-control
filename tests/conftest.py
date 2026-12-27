@@ -10,13 +10,13 @@ from homeassistant.core import HomeAssistant, ServiceCall
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.smart_ventilation.const import DOMAIN, NAME, SUBENTRY_ROOM
+from custom_components.ventilation_control.const import DOMAIN, NAME, SUBENTRY_ROOM
 
 FAN = "light.fan"
 WEATHER = "weather.home"
 LIVING = "sensor.living_ventilation_demand"
 BATH = "sensor.bath_ventilation_demand"
-SPEED = "sensor.smart_ventilation_target_speed"
+SPEED = "sensor.ventilation_control_target_speed"
 
 LIVING_CONFIG = {
     "temperature": "sensor.living_temperature",
@@ -57,7 +57,6 @@ def entry() -> MockConfigEntry:
     return MockConfigEntry(
         domain=DOMAIN,
         title=NAME,
-        minor_version=2,
         data={"fan": FAN, "weather": WEATHER},
         subentries_data=[
             ConfigSubentryData(

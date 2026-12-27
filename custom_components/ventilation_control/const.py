@@ -1,11 +1,11 @@
-"""Constants for Smart Ventilation."""
+"""Constants for Ventilation Control."""
 
 from __future__ import annotations
 
 from datetime import time
 
-DOMAIN = "smart_ventilation"
-NAME = "Smart Ventilation"
+DOMAIN = "ventilation_control"
+NAME = "Ventilation Control"
 
 SUBENTRY_ROOM = "room"
 

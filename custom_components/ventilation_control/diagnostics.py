@@ -7,12 +7,12 @@ from typing import Any
 
 from homeassistant.core import HomeAssistant
 
-from .coordinator import SmartVentilationConfigEntry
+from .coordinator import VentilationControlConfigEntry
 from .readings import read_outside, read_room
 
 
 async def async_get_config_entry_diagnostics(
-    hass: HomeAssistant, entry: SmartVentilationConfigEntry
+    hass: HomeAssistant, entry: VentilationControlConfigEntry
 ) -> dict[str, Any]:
     """Return everything a calculation is based on."""
     coordinator = entry.runtime_data
