@@ -1,6 +1,7 @@
 ---
 title: Entities
 description: The sensors and the switch that Ventilation Control adds, and how to use them in dashboards and automations.
+order: 5
 ---
 
 Ventilation Control adds one device for the system and one for each room.

@@ -30,16 +30,16 @@ This integration used to be called Smart Ventilation (`smart_ventilation`). Home
 2. Under **Settings → Devices & services**, delete the Smart Ventilation integration.
 3. Uninstall it from the Marketplace, or remove the `custom_components/smart_ventilation` folder.
 4. Install Ventilation Control as described above and restart Home Assistant.
-5. Follow the [setup guide](docs/setup.md), and update the entity IDs in your dashboards and automations.
+5. Follow the [setup guide](https://triggerpixel.com/integrations/ventilation-control/setup/), and update the entity IDs in your dashboards and automations.
 
 ## Documentation
 
-The [documentation](docs/index.md) covers:
+The [documentation](https://triggerpixel.com/integrations/ventilation-control/) covers:
 
-- [Setup guide](docs/setup.md): add your fan and rooms, step by step
-- [How it works](docs/how-it-works.md): how the speed is calculated, with examples
-- [Settings](docs/settings.md) and [entities](docs/entities.md)
-- [Tuning](docs/tuning.md) and [troubleshooting](docs/troubleshooting.md)
+- [Setup guide](https://triggerpixel.com/integrations/ventilation-control/setup/): add your fan and rooms, step by step
+- [How it works](https://triggerpixel.com/integrations/ventilation-control/how-it-works/): how the speed is calculated, with examples
+- [Settings](https://triggerpixel.com/integrations/ventilation-control/settings/) and [entities](https://triggerpixel.com/integrations/ventilation-control/entities/)
+- [Tuning](https://triggerpixel.com/integrations/ventilation-control/tuning/) and [troubleshooting](https://triggerpixel.com/integrations/ventilation-control/troubleshooting/)
 
 ## Development
 
@@ -51,4 +51,4 @@ ruff check . && ruff format --check .
 
 The formulas are in [`control.py`](custom_components/ventilation_control/control.py), which does not depend on Home Assistant.
 
-The pages in [`docs`](docs) are included in our website. Links between them follow the addresses on that website, so they do not work on GitHub.
+The pages in [`docs`](docs) are included in our website, in the `order` of their front matter. A push to `main` that changes them rebuilds the website. Links between them follow the addresses on that website, so they do not work on GitHub.
