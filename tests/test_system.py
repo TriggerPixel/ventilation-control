@@ -13,14 +13,14 @@ from pytest_homeassistant_custom_component.common import (
     mock_restore_cache,
 )
 
-from custom_components.smart_ventilation.const import DOMAIN
-from custom_components.smart_ventilation.diagnostics import (
+from custom_components.ventilation_control.const import DOMAIN
+from custom_components.ventilation_control.diagnostics import (
     async_get_config_entry_diagnostics,
 )
 
 from .conftest import BATH, FAN, LIVING, SPEED, WEATHER, set_weather
 
-SWITCH = "switch.smart_ventilation_automatic_control"
+SWITCH = "switch.ventilation_control_automatic_control"
 
 
 def value(hass: HomeAssistant, entity_id: str) -> str:

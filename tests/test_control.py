@@ -2,7 +2,7 @@
 
 import pytest
 
-from custom_components.smart_ventilation.control import (
+from custom_components.ventilation_control.control import (
     OutsideAir,
     RoomReadings,
     RoomTuning,
