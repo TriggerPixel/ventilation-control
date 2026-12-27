@@ -1,0 +1,25 @@
+name: Docs
+
+# triggerpixel.com copies docs/ when it is built, so a change here has to start a new build.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild-website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the Cloudflare deploy hook
+        env:
+          HOOK: ${{ secrets.TRIGGERPIXEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::The TRIGGERPIXEL_DEPLOY_HOOK secret is not set"
+            exit 1
+          fi
+          curl -fsS --retry 3 --max-time 30 -o /dev/null -X POST "$HOOK"

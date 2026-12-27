@@ -1,6 +1,7 @@
 ---
 title: Settings
 description: All shared settings and room settings of Ventilation Control, with their defaults and allowed values.
+order: 4
 ---
 
 ## Shared settings
