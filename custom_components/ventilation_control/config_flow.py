@@ -259,11 +259,10 @@ def _room_errors(data: Mapping[str, Any]) -> dict[str, str]:
     return {}
 
 
-class SmartVentilationConfigFlow(ConfigFlow, domain=DOMAIN):
+class VentilationControlConfigFlow(ConfigFlow, domain=DOMAIN):
     """Configure the fan and the outside air."""
 
     VERSION = 1
-    MINOR_VERSION = 2
 
     @classmethod
     @callback

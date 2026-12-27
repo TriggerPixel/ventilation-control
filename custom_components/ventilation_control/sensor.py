@@ -10,13 +10,13 @@ from homeassistant.const import PERCENTAGE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .coordinator import SmartVentilationConfigEntry, VentilationCoordinator
+from .coordinator import VentilationControlConfigEntry, VentilationCoordinator
 from .entity import VentilationEntity
 
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: SmartVentilationConfigEntry,
+    entry: VentilationControlConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the sensors."""

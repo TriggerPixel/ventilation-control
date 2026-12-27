@@ -6,28 +6,14 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 
-from .coordinator import SmartVentilationConfigEntry, VentilationCoordinator
+from .coordinator import VentilationControlConfigEntry, VentilationCoordinator
 from .entity import device_details
-from .migration import settings_from_entities
 
 PLATFORMS = [Platform.SENSOR, Platform.SWITCH]
 
 
-async def async_migrate_entry(
-    hass: HomeAssistant, entry: SmartVentilationConfigEntry
-) -> bool:
-    """Migrate an entry of an earlier version."""
-    if entry.minor_version < 2:
-        hass.config_entries.async_update_entry(
-            entry,
-            options={**settings_from_entities(hass, entry), **entry.options},
-            minor_version=2,
-        )
-    return True
-
-
 async def async_setup_entry(
-    hass: HomeAssistant, entry: SmartVentilationConfigEntry
+    hass: HomeAssistant, entry: VentilationControlConfigEntry
 ) -> bool:
     """Set up a ventilation system."""
     coordinator = entry.runtime_data = VentilationCoordinator(hass, entry)
@@ -48,13 +34,13 @@ async def async_setup_entry(
 
 
 async def async_unload_entry(
-    hass: HomeAssistant, entry: SmartVentilationConfigEntry
+    hass: HomeAssistant, entry: VentilationControlConfigEntry
 ) -> bool:
     """Unload a ventilation system."""
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
 
 
 async def _async_reload(
-    hass: HomeAssistant, entry: SmartVentilationConfigEntry
+    hass: HomeAssistant, entry: VentilationControlConfigEntry
 ) -> None:
     await hass.config_entries.async_reload(entry.entry_id)

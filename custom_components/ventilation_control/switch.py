@@ -10,13 +10,13 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
-from .coordinator import SmartVentilationConfigEntry
+from .coordinator import VentilationControlConfigEntry
 from .entity import VentilationEntity
 
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: SmartVentilationConfigEntry,
+    entry: VentilationControlConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the switch."""

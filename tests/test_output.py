@@ -4,7 +4,7 @@ from homeassistant.components.fan import FanEntityFeature
 from homeassistant.core import State
 import pytest
 
-from custom_components.smart_ventilation.output import (
+from custom_components.ventilation_control.output import (
     current_speed,
     is_available,
     matches,

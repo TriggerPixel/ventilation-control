@@ -60,7 +60,7 @@ _LOGGER = logging.getLogger(__name__)
 
 COMMAND_TIMEOUT = 30
 
-type SmartVentilationConfigEntry = ConfigEntry[VentilationCoordinator]
+type VentilationControlConfigEntry = ConfigEntry[VentilationCoordinator]
 
 
 @dataclass(frozen=True, slots=True)
@@ -82,7 +82,9 @@ class Result:
 class VentilationCoordinator:
     """Combine the rooms of a config entry into one fan speed."""
 
-    def __init__(self, hass: HomeAssistant, entry: SmartVentilationConfigEntry) -> None:
+    def __init__(
+        self, hass: HomeAssistant, entry: VentilationControlConfigEntry
+    ) -> None:
         """Initialize with the settings of the entry."""
         self.hass = hass
         self.entry = entry
@@ -253,7 +255,7 @@ class VentilationCoordinator:
         self._apply_again = True
         if self._task is None or self._task.done():
             self._task = self.entry.async_create_task(
-                self.hass, self._async_apply(), "smart_ventilation set fan speed"
+                self.hass, self._async_apply(), "ventilation_control set fan speed"
             )
 
     async def _async_apply(self) -> None:
