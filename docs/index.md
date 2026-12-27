@@ -1,6 +1,7 @@
 ---
 title: Ventilation Control
 description: A Home Assistant integration that lets your mechanical ventilation follow the temperature, humidity and CO₂ of every room.
+order: 0
 ---
 
 Mechanical ventilation usually follows one sensor at best, often in the living room. It does not notice a stuffy bedroom or a steamy bathroom.

@@ -1,6 +1,7 @@
 ---
 title: Setup guide
 description: Add your ventilation unit, a living room and a bathroom, and limit the speed at night.
+order: 2
 ---
 
 This guide sets up a ventilation unit with a living room and a bathroom. [Install the integration](../installation/) first.

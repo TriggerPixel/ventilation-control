@@ -1,6 +1,7 @@
 ---
 title: How it works
 description: How Ventilation Control turns the measurements in your rooms into one fan speed, with worked examples.
+order: 3
 ---
 
 Ventilation Control calculates the speed in three steps:

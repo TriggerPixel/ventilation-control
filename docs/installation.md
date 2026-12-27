@@ -1,6 +1,7 @@
 ---
 title: Installation
 description: Install Ventilation Control from the Home Assistant Marketplace or by hand, or upgrade from Smart Ventilation.
+order: 1
 ---
 
 Ventilation Control requires Home Assistant 2026.9 or newer.

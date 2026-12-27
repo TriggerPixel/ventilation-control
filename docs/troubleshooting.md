@@ -1,6 +1,7 @@
 ---
 title: Troubleshooting
 description: Solutions for form errors, a fan that does not follow, unknown demands, and how to report a problem.
+order: 7
 ---
 
 ## The form shows an error

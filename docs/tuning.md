@@ -1,6 +1,7 @@
 ---
 title: Tuning
 description: What to change when the ventilation is too loud, too weak or never becomes quiet.
+order: 6
 ---
 
 The default settings are a careful starting point. Use them for a few days before you change anything.
