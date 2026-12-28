@@ -22,16 +22,6 @@ Requires Home Assistant 2026.9 or newer.
 
 **Manually**, also on older versions: copy `custom_components/ventilation_control` to the `custom_components` folder in your configuration folder and restart Home Assistant.
 
-### Upgrading from Smart Ventilation
-
-This integration used to be called Smart Ventilation (`smart_ventilation`). Home Assistant cannot move a setup to a new name, so you have to set it up again:
-
-1. Write down your fan, rooms and settings.
-2. Under **Settings → Devices & services**, delete the Smart Ventilation integration.
-3. Uninstall it from the Marketplace, or remove the `custom_components/smart_ventilation` folder.
-4. Install Ventilation Control as described above and restart Home Assistant.
-5. Follow the [setup guide](https://triggerpixel.com/integrations/ventilation-control/setup/), and update the entity IDs in your dashboards and automations.
-
 ## Documentation
 
 The [documentation](https://triggerpixel.com/integrations/ventilation-control/) covers:
